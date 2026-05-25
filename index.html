@@ -1,987 +1,406 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>NovaSphere — The SuperApp for the Next Civilisation</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>NovaSphere</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+
 <style>
-  :root {
-    --bg: #030308;
-    --bg2: #07070f;
-    --accent: #00e5ff;
-    --accent2: #7b2fff;
-    --accent3: #ff2d6b;
-    --gold: #f5c842;
-    --text: #e8eaf6;
-    --muted: #5a607a;
-    --card: rgba(255,255,255,0.03);
-    --border: rgba(0,229,255,0.12);
-    --glow: 0 0 40px rgba(0,229,255,0.15);
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Syne', sans-serif;
-    overflow-x: hidden;
-    cursor: none;
-  }
-
-  /* Custom cursor */
-  .cursor {
-    position: fixed;
-    width: 12px; height: 12px;
-    background: var(--accent);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
-    box-shadow: 0 0 20px var(--accent);
-  }
-  .cursor-ring {
-    position: fixed;
-    width: 36px; height: 36px;
-    border: 1px solid rgba(0,229,255,0.4);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9998;
-    transform: translate(-50%, -50%);
-    transition: transform 0.15s ease-out;
-  }
-
-  /* Grid background */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  /* Gradient orbs */
-  .orb {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(120px);
-    pointer-events: none;
-    z-index: 0;
-    animation: drift 12s ease-in-out infinite alternate;
-  }
-  .orb-1 { width: 600px; height: 600px; background: rgba(123,47,255,0.12); top: -200px; left: -200px; }
-  .orb-2 { width: 500px; height: 500px; background: rgba(0,229,255,0.08); bottom: -150px; right: -100px; animation-delay: -5s; }
-  .orb-3 { width: 300px; height: 300px; background: rgba(255,45,107,0.06); top: 40%; left: 30%; animation-delay: -3s; }
-
-  @keyframes drift {
-    from { transform: translate(0, 0) scale(1); }
-    to { transform: translate(30px, 40px) scale(1.05); }
-  }
-
-  /* Navbar */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 0 5%;
-    height: 72px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(3,3,8,0.7);
-    backdrop-filter: blur(24px);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'Space Mono', monospace;
-    font-size: 1.1rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-decoration: none;
-    color: var(--text);
-  }
-
-  .nav-logo-icon {
-    width: 32px; height: 32px;
-    border-radius: 8px;
-    background: linear-gradient(135deg, var(--accent2), var(--accent));
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.8rem;
-    font-weight: 900;
-    color: #fff;
-    box-shadow: 0 0 20px rgba(0,229,255,0.4);
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 36px;
-    list-style: none;
-  }
-
-  .nav-links a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 0.85rem;
-    letter-spacing: 0.08em;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--accent); }
-
-  .nav-cta {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-  }
-
-  .btn {
-    padding: 10px 22px;
-    border-radius: 8px;
-    font-family: 'Space Mono', monospace;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    cursor: pointer;
-    transition: all 0.2s;
-    border: none;
-    text-decoration: none;
-  }
-  .btn-ghost {
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--text);
-  }
-  .btn-ghost:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    box-shadow: 0 0 16px rgba(0,229,255,0.15);
-  }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--accent2), var(--accent));
-    color: #fff;
-    box-shadow: 0 0 24px rgba(0,229,255,0.3);
-  }
-  .btn-primary:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 0 40px rgba(0,229,255,0.45);
-  }
-
-  section {
-    position: relative;
-    z-index: 1;
-  }
-
-  /* Hero */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 120px 5% 80px;
-  }
-
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 16px;
-    border-radius: 100px;
-    border: 1px solid rgba(0,229,255,0.25);
-    background: rgba(0,229,255,0.05);
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    color: var(--accent);
-    text-transform: uppercase;
-    margin-bottom: 32px;
-    animation: fadeDown 0.8s ease both;
-  }
-
-  .badge-dot {
-    width: 6px; height: 6px;
-    background: var(--accent);
-    border-radius: 50%;
-    animation: pulse 2s infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(0.8); }
-  }
-
-  .hero h1 {
-    font-size: clamp(2.8rem, 7vw, 7rem);
-    font-weight: 800;
-    line-height: 1.0;
-    letter-spacing: -0.03em;
-    margin-bottom: 28px;
-    animation: fadeDown 0.8s ease 0.1s both;
-  }
-
-  .hero h1 .line-accent {
-    background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    display: block;
-  }
-
-  .hero-sub {
-    max-width: 560px;
-    font-size: 1.05rem;
-    color: var(--muted);
-    line-height: 1.7;
-    margin-bottom: 48px;
-    font-weight: 400;
-    animation: fadeDown 0.8s ease 0.2s both;
-  }
-
-  .hero-ctas {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    justify-content: center;
-    animation: fadeDown 0.8s ease 0.3s both;
-    margin-bottom: 80px;
-  }
-
-  .hero-ctas .btn { padding: 14px 32px; font-size: 0.85rem; }
-
-  /* Stats bar */
-  .stats-bar {
-    display: flex;
-    gap: 0;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    background: var(--card);
-    backdrop-filter: blur(12px);
-    overflow: hidden;
-    animation: fadeDown 0.8s ease 0.4s both;
-  }
-
-  .stat-item {
-    padding: 20px 36px;
-    border-right: 1px solid var(--border);
-    text-align: center;
-    flex: 1;
-  }
-  .stat-item:last-child { border-right: none; }
-
-  .stat-value {
-    font-family: 'Space Mono', monospace;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--accent);
-    display: block;
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-  .stat-label {
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-
-  /* Scroll indicator */
-  .scroll-line {
-    position: absolute;
-    bottom: 32px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    color: var(--muted);
-    font-size: 0.65rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    font-family: 'IBM Plex Mono', monospace;
-    animation: fadeDown 1s ease 0.8s both;
-  }
-  .scroll-line::before {
-    content: '';
-    width: 1px;
-    height: 50px;
-    background: linear-gradient(to bottom, transparent, var(--accent));
-    animation: scrollPulse 2s ease infinite;
-  }
-  @keyframes scrollPulse {
-    0%, 100% { opacity: 0.3; }
-    50% { opacity: 1; }
-  }
-
-  @keyframes fadeDown {
-    from { opacity: 0; transform: translateY(-20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* Features */
-  .section-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.18em;
-    color: var(--accent);
-    text-transform: uppercase;
-    margin-bottom: 20px;
-    opacity: 0.8;
-  }
-  .section-label::before {
-    content: '';
-    display: block;
-    width: 24px; height: 1px;
-    background: var(--accent);
-  }
-
-  .section-title {
-    font-size: clamp(2rem, 4vw, 3.2rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    margin-bottom: 16px;
-  }
-
-  .section-desc {
-    color: var(--muted);
-    font-size: 1rem;
-    line-height: 1.7;
-    max-width: 480px;
-  }
-
-  .features {
-    padding: 120px 5%;
-  }
-
-  .features-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1.6fr;
-    gap: 80px;
-    align-items: start;
-  }
-
-  .features-left { position: sticky; top: 120px; }
-
-  .feature-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .feat-card {
-    padding: 28px;
-    border-radius: 16px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    backdrop-filter: blur(12px);
-    display: flex;
-    gap: 20px;
-    align-items: flex-start;
-    cursor: pointer;
-    transition: all 0.3s;
-    position: relative;
-    overflow: hidden;
-  }
-  .feat-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(0,229,255,0.04), transparent);
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-  .feat-card:hover {
-    border-color: rgba(0,229,255,0.3);
-    transform: translateX(4px);
-    box-shadow: -4px 0 24px rgba(0,229,255,0.1);
-  }
-  .feat-card:hover::before { opacity: 1; }
-  .feat-card.active {
-    border-color: rgba(0,229,255,0.4);
-    box-shadow: -4px 0 30px rgba(0,229,255,0.15);
-  }
-  .feat-card.active::before { opacity: 1; }
-
-  .feat-icon {
-    width: 44px; height: 44px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.3rem;
-    flex-shrink: 0;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--border);
-  }
-
-  .feat-icon.c1 { background: rgba(0,229,255,0.08); border-color: rgba(0,229,255,0.2); }
-  .feat-icon.c2 { background: rgba(123,47,255,0.08); border-color: rgba(123,47,255,0.2); }
-  .feat-icon.c3 { background: rgba(255,45,107,0.08); border-color: rgba(255,45,107,0.2); }
-  .feat-icon.c4 { background: rgba(245,200,66,0.08); border-color: rgba(245,200,66,0.2); }
-  .feat-icon.c5 { background: rgba(0,229,255,0.08); border-color: rgba(0,229,255,0.2); }
-
-  .feat-text h3 {
-    font-size: 1rem;
-    font-weight: 700;
-    margin-bottom: 6px;
-    letter-spacing: -0.01em;
-  }
-  .feat-text p {
-    font-size: 0.82rem;
-    color: var(--muted);
-    line-height: 1.6;
-  }
-
-  /* How it works */
-  .how {
-    padding: 120px 5%;
-    text-align: center;
-  }
-
-  .how-inner { max-width: 1100px; margin: 0 auto; }
-
-  .how-header { margin-bottom: 72px; }
-
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    position: relative;
-  }
-
-  .steps::before {
-    content: '';
-    position: absolute;
-    top: 40px;
-    left: calc(16.666% + 40px);
-    right: calc(16.666% + 40px);
-    height: 1px;
-    background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
-    z-index: 0;
-  }
-
-  .step {
-    padding: 40px 32px 32px;
-    border-radius: 16px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    position: relative;
-    z-index: 1;
-    transition: all 0.3s;
-  }
-  .step:hover {
-    border-color: rgba(0,229,255,0.25);
-    transform: translateY(-4px);
-    box-shadow: var(--glow);
-  }
-
-  .step-num {
-    width: 56px; height: 56px;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 2px solid var(--accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 24px;
-    font-family: 'Space Mono', monospace;
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--accent);
-    box-shadow: 0 0 24px rgba(0,229,255,0.2);
-    position: relative;
-    z-index: 2;
-  }
-
-  .step h3 {
-    font-size: 1.1rem;
-    font-weight: 700;
-    margin-bottom: 12px;
-  }
-  .step p {
-    font-size: 0.82rem;
-    color: var(--muted);
-    line-height: 1.6;
-  }
-
-  /* Ecosystem */
-  .ecosystem {
-    padding: 100px 5%;
-  }
-  .eco-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  .eco-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 48px;
-  }
-
-  .eco-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-  }
-
-  .eco-card {
-    padding: 28px 24px;
-    border-radius: 16px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    transition: all 0.3s;
-    position: relative;
-    overflow: hidden;
-  }
-  .eco-card::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    transform: scaleX(0);
-    transition: transform 0.3s;
-    transform-origin: left;
-  }
-  .eco-card:hover {
-    border-color: rgba(0,229,255,0.2);
-    transform: translateY(-4px);
-  }
-  .eco-card:hover::after { transform: scaleX(1); }
-
-  .eco-emoji {
-    font-size: 2rem;
-    margin-bottom: 16px;
-    display: block;
-  }
-
-  .eco-card h4 {
-    font-size: 0.95rem;
-    font-weight: 700;
-    margin-bottom: 6px;
-  }
-  .eco-card span {
-    font-size: 0.72rem;
-    color: var(--muted);
-    font-family: 'IBM Plex Mono', monospace;
-    letter-spacing: 0.05em;
-  }
-
-  .eco-tag {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 100px;
-    font-size: 0.62rem;
-    font-family: 'IBM Plex Mono', monospace;
-    letter-spacing: 0.08em;
-    margin-top: 12px;
-  }
-  .tag-live { background: rgba(0,229,255,0.1); color: var(--accent); border: 1px solid rgba(0,229,255,0.2); }
-  .tag-soon { background: rgba(245,200,66,0.1); color: var(--gold); border: 1px solid rgba(245,200,66,0.2); }
-  .tag-new { background: rgba(255,45,107,0.1); color: var(--accent3); border: 1px solid rgba(255,45,107,0.2); }
-
-  /* STAR Points */
-  .star-section {
-    padding: 100px 5%;
-    overflow: hidden;
-  }
-
-  .star-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-
-  .star-visual {
-    position: relative;
-    height: 400px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .star-ring {
-    position: absolute;
-    border-radius: 50%;
-    border: 1px solid;
-    animation: rotate linear infinite;
-  }
-  .ring1 {
-    width: 300px; height: 300px;
-    border-color: rgba(0,229,255,0.15);
-    animation-duration: 20s;
-  }
-  .ring2 {
-    width: 220px; height: 220px;
-    border-color: rgba(123,47,255,0.2);
-    animation-duration: 15s;
-    animation-direction: reverse;
-  }
-  .ring3 {
-    width: 140px; height: 140px;
-    border-color: rgba(255,45,107,0.2);
-    animation-duration: 10s;
-  }
-
-  @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-  .star-orb-center {
-    width: 80px; height: 80px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--gold), #ff8c00);
-    box-shadow: 0 0 60px rgba(245,200,66,0.5), 0 0 120px rgba(245,200,66,0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2rem;
-    z-index: 1;
-    animation: starPulse 3s ease-in-out infinite;
-  }
-
-  @keyframes starPulse {
-    0%, 100% { box-shadow: 0 0 60px rgba(245,200,66,0.5), 0 0 120px rgba(245,200,66,0.2); transform: scale(1); }
-    50% { box-shadow: 0 0 80px rgba(245,200,66,0.7), 0 0 160px rgba(245,200,66,0.3); transform: scale(1.05); }
-  }
-
-  .ring-dot {
-    position: absolute;
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 12px var(--accent);
-    top: 0; left: 50%;
-    transform-origin: 0 150px;
-    margin-left: -4px;
-  }
-
-  .star-badges {
-    position: absolute;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.7rem;
-    padding: 6px 14px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: rgba(3,3,8,0.9);
-    backdrop-filter: blur(8px);
-  }
-  .sb1 { top: 20%; right: 0; color: var(--gold); border-color: rgba(245,200,66,0.2); }
-  .sb2 { bottom: 20%; left: 0; color: var(--accent); border-color: rgba(0,229,255,0.2); }
-
-  .star-text h2 { margin-bottom: 20px; }
-  .star-text .section-desc { margin-bottom: 36px; }
-
-  .star-perks {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 36px;
-  }
-
-  .perk {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 18px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    font-size: 0.85rem;
-  }
-
-  .perk-icon { font-size: 1.1rem; }
-
-  /* Ticker */
-  .ticker {
-    padding: 20px 0;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    overflow: hidden;
-    position: relative;
-    background: rgba(0,229,255,0.02);
-  }
-
-  .ticker-track {
-    display: flex;
-    gap: 48px;
-    animation: tickerScroll 25s linear infinite;
-    white-space: nowrap;
-  }
-
-  .ticker-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 0.75rem;
-    color: var(--muted);
-    flex-shrink: 0;
-  }
-  .ticker-item .up { color: #00e676; }
-  .ticker-item .down { color: var(--accent3); }
-
-  @keyframes tickerScroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-
-  /* CTA section */
-  .cta-section {
-    padding: 120px 5%;
-    text-align: center;
-  }
-
-  .cta-inner {
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 80px 60px;
-    border-radius: 24px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    backdrop-filter: blur(20px);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .cta-inner::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), var(--accent3), transparent);
-  }
-
-  .cta-inner h2 {
-    font-size: clamp(1.8rem, 4vw, 3rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    margin-bottom: 16px;
-  }
-
-  .cta-inner p {
-    color: var(--muted);
-    margin-bottom: 36px;
-    font-size: 0.95rem;
-    line-height: 1.7;
-  }
-
-  .email-row {
-    display: flex;
-    gap: 10px;
-    max-width: 400px;
-    margin: 0 auto;
-  }
-
-  .email-input {
-    flex: 1;
-    padding: 13px 18px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: rgba(255,255,255,0.04);
-    color: var(--text);
-    font-family: 'Syne', sans-serif;
-    font-size: 0.85rem;
-    outline: none;
-    transition: border-color 0.2s;
-  }
-  .email-input::placeholder { color: var(--muted); }
-  .email-input:focus { border-color: var(--accent); }
-
-  /* Footer */
-  footer {
-    padding: 60px 5% 40px;
-    border-top: 1px solid var(--border);
-    position: relative;
-    z-index: 1;
-  }
 
-  .footer-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 48px;
-    margin-bottom: 48px;
-  }
-
-  .footer-brand p {
-    font-size: 0.82rem;
-    color: var(--muted);
-    line-height: 1.7;
-    margin-top: 12px;
-    max-width: 260px;
-  }
-
-  .footer-col h4 {
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-    color: var(--muted);
-    font-family: 'IBM Plex Mono', monospace;
-  }
-
-  .footer-col ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .footer-col ul a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 0.83rem;
-    transition: color 0.2s;
-  }
-  .footer-col ul a:hover { color: var(--text); }
-
-  .footer-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-    font-size: 0.72rem;
-    color: var(--muted);
-    font-family: 'IBM Plex Mono', monospace;
-  }
-
-  .social-row {
-    display: flex;
-    gap: 12px;
-  }
-
-  .social-btn {
-    width: 32px; height: 32px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--muted);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.75rem;
-    transition: all 0.2s;
-    text-decoration: none;
-  }
-  .social-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  /* Scan animation on cards */
-  @keyframes scanLine {
-    0% { top: 0; opacity: 0.5; }
-    100% { top: 100%; opacity: 0; }
-  }
+:root{
+  --bg:#030308;
+  --accent:#00e5ff;
+  --accent2:#7b2fff;
+  --accent3:#ff2d6b;
+  --text:#e8eaf6;
+  --muted:#5a607a;
+  --card:rgba(255,255,255,0.03);
+  --border:rgba(0,229,255,0.12);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Syne',sans-serif;
+  overflow-x:hidden;
+  min-height:100svh;
+  padding-bottom:env(safe-area-inset-bottom);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  cursor:none;
+}
+
+/* MOBILE FIX */
+@media(max-width:768px){
+  body{
+    cursor:default;
+  }
+
+  .cursor,
+  .cursor-ring{
+    display:none;
+  }
+}
+
+/* GRID BG */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ORBS */
+.orb{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(120px);
+  pointer-events:none;
+  z-index:0;
+  animation:drift 12s ease-in-out infinite alternate;
+  will-change:transform;
+}
+
+.orb-1{
+  width:600px;
+  height:600px;
+  background:rgba(123,47,255,0.12);
+  top:-200px;
+  left:-200px;
+}
+
+.orb-2{
+  width:500px;
+  height:500px;
+  background:rgba(0,229,255,0.08);
+  bottom:-150px;
+  right:-100px;
+}
+
+@keyframes drift{
+  from{
+    transform:translate(0,0) scale(1);
+  }
+  to{
+    transform:translate(30px,40px) scale(1.05);
+  }
+}
+
+/* CURSOR */
+.cursor{
+  position:fixed;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--accent);
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 20px var(--accent);
+}
+
+.cursor-ring{
+  position:fixed;
+  width:36px;
+  height:36px;
+  border:1px solid rgba(0,229,255,0.4);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9998;
+  transform:translate(-50%,-50%);
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 5%;
+  background:rgba(3,3,8,0.75);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  z-index:100;
+}
+
+.nav-logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:'Space Mono',monospace;
+  text-decoration:none;
+  color:var(--text);
+  font-weight:700;
+  font-size:1rem;
+}
+
+.nav-logo-icon{
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:linear-gradient(135deg,var(--accent2),var(--accent));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  box-shadow:0 0 20px rgba(0,229,255,0.4);
+}
+
+.nav-cta{
+  display:flex;
+  gap:10px;
+}
+
+/* BUTTONS */
+.btn{
+  padding:12px 22px;
+  border-radius:10px;
+  text-decoration:none;
+  font-family:'Space Mono',monospace;
+  font-size:0.8rem;
+  font-weight:700;
+  transition:0.25s;
+  position:relative;
+  overflow:hidden;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent2),var(--accent));
+  color:#fff;
+  box-shadow:0 0 30px rgba(0,229,255,0.3);
+}
+
+.btn-primary:hover{
+  transform:translateY(-2px);
+}
+
+.btn-primary::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.2),
+    transparent
+  );
+  transform:translateX(-100%);
+  transition:0.6s;
+}
+
+.btn-primary:hover::before{
+  transform:translateX(100%);
+}
+
+.btn-ghost{
+  border:1px solid var(--border);
+  color:var(--text);
+}
+
+/* HERO */
+.hero{
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:
+    120px 5%
+    calc(150px + env(safe-area-inset-bottom));
+  position:relative;
+  z-index:1;
+}
+
+.hero-badge{
+  padding:8px 18px;
+  border-radius:999px;
+  border:1px solid rgba(0,229,255,0.25);
+  background:rgba(0,229,255,0.05);
+  color:var(--accent);
+  font-size:0.72rem;
+  letter-spacing:0.15em;
+  font-family:'IBM Plex Mono',monospace;
+  margin-bottom:34px;
+}
+
+.hero h1{
+  font-size:clamp(3rem,11vw,7rem);
+  line-height:0.95;
+  letter-spacing:-0.05em;
+  font-weight:800;
+  margin-bottom:30px;
+}
+
+.hero h1 span{
+  background:linear-gradient(
+    90deg,
+    var(--accent),
+    var(--accent2),
+    var(--accent3)
+  );
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero-sub{
+  max-width:760px;
+  color:var(--muted);
+  font-size:1rem;
+  line-height:1.8;
+  margin-bottom:46px;
+}
+
+.hero-ctas{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-bottom:70px;
+}
+
+/* STATS */
+.stats-bar{
+  display:flex;
+  flex-direction:column;
+  width:290px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+  background:var(--card);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
+
+.stat-item{
+  padding:28px 20px;
+  border-bottom:1px solid var(--border);
+}
+
+.stat-item:last-child{
+  border-bottom:none;
+}
+
+.stat-value{
+  display:block;
+  font-size:2rem;
+  font-weight:800;
+  color:var(--accent);
+  margin-bottom:10px;
+  font-family:'Space Mono',monospace;
+}
+
+.stat-label{
+  color:var(--muted);
+  font-size:0.8rem;
+  letter-spacing:0.1em;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+  nav{
+    padding:0 4%;
+  }
+
+  .hero{
+    padding:
+      110px 6%
+      calc(190px + env(safe-area-inset-bottom));
+  }
+
+  .hero h1{
+    font-size:4.6rem;
+  }
+
+  .hero-sub{
+    font-size:0.95rem;
+    line-height:1.9;
+  }
+
+  .hero-ctas{
+    width:100%;
+    flex-direction:row;
+  }
+
+  .hero-ctas .btn{
+    flex:1;
+    text-align:center;
+  }
+
+  .btn{
+    font-size:0.72rem;
+    padding:12px 16px;
+  }
+
+  .nav-logo{
+    font-size:0.95rem;
+  }
+
+  .nav-logo-icon{
+    width:30px;
+    height:30px;
+  }
+}
 
-  .scan::before {
-    content: '';
-    position: absolute;
-    left: 0; right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--accent), transparent);
-    animation: scanLine 3s ease-in-out infinite;
-    pointer-events: none;
-    z-index: 2;
-  }
-
-  /* Responsive */
-  @media (max-width: 900px) {
-    .features-inner, .star-inner { grid-template-columns: 1fr; }
-    .features-left { position: static; }
-    .steps { grid-template-columns: 1fr; }
-    .steps::before { display: none; }
-    .eco-grid { grid-template-columns: repeat(2, 1fr); }
-    .footer-inner { grid-template-columns: 1fr 1fr; }
-    nav .nav-links { display: none; }
-    .eco-header { flex-direction: column; align-items: flex-start; gap: 16px; }
-    .stats-bar { flex-direction: column; }
-    .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
-    .stat-item:last-child { border-bottom: none; }
-  }
-
-  /* Reveal animation */
-  .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
 </style>
 </head>
+
 <body>
 
-<!-- Custom cursor -->
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
 
-<!-- BG Orbs -->
 <div class="orb orb-1"></div>
 <div class="orb orb-2"></div>
-<div class="orb orb-3"></div>
 
-<!-- Navbar -->
 <nav>
-  <a class="nav-logo" href="#">
+  <a href="#" class="nav-logo">
     <div class="nav-logo-icon">NS</div>
     NovaSphere
   </a>
-  <ul class="nav-links">
-    <li><a href="#">Explore</a></li>
-    <li><a href="#">Wallet</a></li>
-    <li><a href="#">Earn</a></li>
-    <li><a href="#">Mini Apps</a></li>
-    <li><a href="#">Docs</a></li>
-  </ul>
+
   <div class="nav-cta">
     <a href="#" class="btn btn-ghost">Sign In</a>
     <a href="#" class="btn btn-primary">Launch App</a>
   </div>
 </nav>
 
-<!-- Hero -->
 <section class="hero">
+
   <div class="hero-badge">
-    <span class="badge-dot"></span>
-    Now Live — Closed Beta
+    • NOW LIVE — CLOSED BETA
   </div>
 
   <h1>
     One App.<br>
-    <span class="line-accent">Entire Onchain World.</span>
+    <span>Entire Onchain World.</span>
   </h1>
 
   <p class="hero-sub">
-    NovaSphere is the all-in-one SuperApp for the next generation of Web3 — gasless transactions, 
-    no seed phrases, instant wallet setup, and a complete ecosystem at your fingertips.
+    NovaSphere is the all-in-one SuperApp for the next generation of Web3 — gasless transactions, no seed phrases, instant wallet setup, and a complete ecosystem at your fingertips.
   </p>
 
   <div class="hero-ctas">
@@ -990,388 +409,78 @@
   </div>
 
   <div class="stats-bar">
+
     <div class="stat-item">
       <span class="stat-value">2.4M+</span>
-      <span class="stat-label">Wallets Created</span>
+      <span class="stat-label">WALLETS CREATED</span>
     </div>
+
     <div class="stat-item">
-      <span class="stat-value">$890M</span>
-      <span class="stat-label">Total Volume</span>
+      <span class="stat-value">890M</span>
+      <span class="stat-label">TOTAL VOLUME</span>
     </div>
+
     <div class="stat-item">
       <span class="stat-value">140+</span>
-      <span class="stat-label">Mini Apps</span>
+      <span class="stat-label">MINI APPS</span>
     </div>
+
     <div class="stat-item">
       <span class="stat-value">0 Gas</span>
-      <span class="stat-label">User Fees</span>
+      <span class="stat-label">USER FEES</span>
     </div>
+
   </div>
 
-  <div class="scroll-line">Scroll</div>
 </section>
-
-<!-- Ticker -->
-<div class="ticker">
-  <div class="ticker-track">
-    <span class="ticker-item">ETH/USD <span class="up">▲ 2.4%</span> $3,847.20</span>
-    <span class="ticker-item">NOVA/USD <span class="up">▲ 8.1%</span> $2.41</span>
-    <span class="ticker-item">SOL/USD <span class="down">▼ 1.2%</span> $178.60</span>
-    <span class="ticker-item">BTC/USD <span class="up">▲ 1.9%</span> $67,240</span>
-    <span class="ticker-item">MATIC <span class="up">▲ 3.4%</span> $0.89</span>
-    <span class="ticker-item">USDC <span class="up">▲ 0.0%</span> $1.00</span>
-    <span class="ticker-item">ARB/USD <span class="down">▼ 0.8%</span> $1.23</span>
-    <span class="ticker-item">OP/USD <span class="up">▲ 5.2%</span> $2.67</span>
-    <!-- duplicate for seamless loop -->
-    <span class="ticker-item">ETH/USD <span class="up">▲ 2.4%</span> $3,847.20</span>
-    <span class="ticker-item">NOVA/USD <span class="up">▲ 8.1%</span> $2.41</span>
-    <span class="ticker-item">SOL/USD <span class="down">▼ 1.2%</span> $178.60</span>
-    <span class="ticker-item">BTC/USD <span class="up">▲ 1.9%</span> $67,240</span>
-    <span class="ticker-item">MATIC <span class="up">▲ 3.4%</span> $0.89</span>
-    <span class="ticker-item">USDC <span class="up">▲ 0.0%</span> $1.00</span>
-    <span class="ticker-item">ARB/USD <span class="down">▼ 0.8%</span> $1.23</span>
-    <span class="ticker-item">OP/USD <span class="up">▲ 5.2%</span> $2.67</span>
-  </div>
-</div>
-
-<!-- Features -->
-<section class="features">
-  <div class="features-inner">
-    <div class="features-left reveal">
-      <div class="section-label">Core Features</div>
-      <h2 class="section-title">Everything Web3.<br>Nothing Complicated.</h2>
-      <p class="section-desc">
-        Built for billions, not just crypto natives. 
-        NovaSphere removes every barrier between you and the onchain economy.
-      </p>
-    </div>
-
-    <div class="feature-cards reveal">
-      <div class="feat-card active scan">
-        <div class="feat-icon c1">🔑</div>
-        <div class="feat-text">
-          <h3>Email Wallet Setup</h3>
-          <p>Create a full-featured wallet with just your email. No seed phrases, no downloads, no complexity — powered by Account Abstraction.</p>
-        </div>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon c2">⚡</div>
-        <div class="feat-text">
-          <h3>Gasless Transactions</h3>
-          <p>We pay the gas so you don't have to. Swap, stake, and interact onchain completely fee-free as a user.</p>
-        </div>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon c3">🔄</div>
-        <div class="feat-text">
-          <h3>Instant Swap & Bridge</h3>
-          <p>Trade tokens and bridge assets across chains in seconds. Best rates aggregated automatically from all major DEXs.</p>
-        </div>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon c4">💎</div>
-        <div class="feat-text">
-          <h3>Earn & Yield</h3>
-          <p>Put your assets to work. Access curated staking, liquidity pools, and yield opportunities — all audited and verified.</p>
-        </div>
-      </div>
-      <div class="feat-card">
-        <div class="feat-icon c5">🧩</div>
-        <div class="feat-text">
-          <h3>Mini Apps Ecosystem</h3>
-          <p>100+ dApps embedded natively — games, DeFi, NFTs, and social platforms. No external browser, no extra wallets needed.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- How it works -->
-<section class="how">
-  <div class="how-inner">
-    <div class="how-header reveal">
-      <div class="section-label">How It Works</div>
-      <h2 class="section-title">Onchain in 3 Steps</h2>
-      <p class="section-desc" style="margin: 0 auto;">No crypto knowledge required. Get from zero to fully onchain in under two minutes.</p>
-    </div>
-    <div class="steps">
-      <div class="step reveal">
-        <div class="step-num">01</div>
-        <h3>Sign Up with Email</h3>
-        <p>Enter your email and set a password. Your wallet is created automatically in the background — no seed phrases or browser extensions.</p>
-      </div>
-      <div class="step reveal" style="transition-delay: 0.1s">
-        <div class="step-num">02</div>
-        <h3>Add Funds</h3>
-        <p>Deposit crypto or buy directly with a card. Your balance is available instantly across the entire NovaSphere ecosystem.</p>
-      </div>
-      <div class="step reveal" style="transition-delay: 0.2s">
-        <div class="step-num">03</div>
-        <h3>Explore & Earn</h3>
-        <p>Swap, stake, play, and collect STAR Points on every action. Unlock exclusive airdrops and rewards as you engage.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Ecosystem -->
-<section class="ecosystem">
-  <div class="eco-inner">
-    <div class="eco-header reveal">
-      <div>
-        <div class="section-label">Ecosystem</div>
-        <h2 class="section-title">140+ Apps. One Hub.</h2>
-      </div>
-      <a href="#" class="btn btn-ghost">Explore All →</a>
-    </div>
-    <div class="eco-grid">
-      <div class="eco-card reveal">
-        <span class="eco-emoji">🏦</span>
-        <h4>NovaSwap</h4>
-        <span>Decentralized Exchange</span>
-        <div><span class="eco-tag tag-live">● Live</span></div>
-      </div>
-      <div class="eco-card reveal" style="transition-delay:0.05s">
-        <span class="eco-emoji">🎮</span>
-        <h4>ArcadeBlast</h4>
-        <span>Web3 Gaming</span>
-        <div><span class="eco-tag tag-live">● Live</span></div>
-      </div>
-      <div class="eco-card reveal" style="transition-delay:0.1s">
-        <span class="eco-emoji">🎨</span>
-        <h4>CanvasX</h4>
-        <span>NFT Marketplace</span>
-        <div><span class="eco-tag tag-new">★ New</span></div>
-      </div>
-      <div class="eco-card reveal" style="transition-delay:0.15s">
-        <span class="eco-emoji">📈</span>
-        <h4>VaultPro</h4>
-        <span>Yield Aggregator</span>
-        <div><span class="eco-tag tag-live">● Live</span></div>
-      </div>
-      <div class="eco-card reveal" style="transition-delay:0.2s">
-        <span class="eco-emoji">🌐</span>
-        <h4>SocialChain</h4>
-        <span>Decentralised Social</span>
-        <div><span class="eco-tag tag-soon">◎ Soon</span></div>
-      </div>
-      <div class="eco-card reveal" style="transition-delay:0.25s">
-        <span class="eco-emoji">🏆</span>
-        <h4>QuestBoard</h4>
-        <span>Earn via Missions</span>
-        <div><span class="eco-tag tag-new">★ New</span></div>
-      </div>
-      <div class="eco-card reveal" style="transition-delay:0.3s">
-        <span class="eco-emoji">💬</span>
-        <h4>PulseChat</h4>
-        <span>Onchain Messaging</span>
-        <div><span class="eco-tag tag-soon">◎ Soon</span></div>
-      </div>
-      <div class="eco-card reveal" style="transition-delay:0.35s">
-        <span class="eco-emoji">🔮</span>
-        <h4>OracleAI</h4>
-        <span>AI × Blockchain</span>
-        <div><span class="eco-tag tag-new">★ New</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- STAR Points -->
-<section class="star-section">
-  <div class="star-inner">
-    <div class="star-visual reveal">
-      <div class="star-ring ring1">
-        <div class="ring-dot" style="animation: rotate 20s linear infinite; background: var(--accent);"></div>
-      </div>
-      <div class="star-ring ring2">
-        <div class="ring-dot" style="animation: rotate 15s linear infinite reverse; background: var(--accent2); transform-origin: 0 110px;"></div>
-      </div>
-      <div class="star-ring ring3"></div>
-      <div class="star-orb-center">⭐</div>
-      <div class="star-badges sb1">+420 STAR</div>
-      <div class="star-badges sb2">Tier: Diamond</div>
-    </div>
-
-    <div class="star-text reveal">
-      <div class="section-label">Loyalty Program</div>
-      <h2 class="section-title">Earn STAR Points.<br>Unlock More.</h2>
-      <p class="section-desc">
-        Every swap, stake, and interaction earns you STAR Points. Climb tiers, unlock exclusive airdrops, 
-        fee discounts, and early access to new projects.
-      </p>
-      <div class="star-perks">
-        <div class="perk">
-          <span class="perk-icon">🎯</span>
-          <span>Complete daily missions and earn bonus points</span>
-        </div>
-        <div class="perk">
-          <span class="perk-icon">🪂</span>
-          <span>Exclusive airdrops for high-tier holders</span>
-        </div>
-        <div class="perk">
-          <span class="perk-icon">🏅</span>
-          <span>NFT badges unlocked at every milestone</span>
-        </div>
-        <div class="perk">
-          <span class="perk-icon">💰</span>
-          <span>Redeem STAR Points for real token rewards</span>
-        </div>
-      </div>
-      <a href="#" class="btn btn-primary">Start Earning →</a>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-section">
-  <div class="cta-inner reveal">
-    <div class="section-label" style="justify-content: center;">Early Access</div>
-    <h2>Join the Waitlist</h2>
-    <p>Be first in line. Get exclusive early-adopter rewards, boosted STAR Points, and priority access when we go live.</p>
-    <div class="email-row">
-      <input class="email-input" type="email" placeholder="your@email.com"/>
-      <a href="#" class="btn btn-primary">Join →</a>
-    </div>
-  </div>
-</section>
-
-<!-- Footer -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <div class="nav-logo">
-        <div class="nav-logo-icon">NS</div>
-        NovaSphere
-      </div>
-      <p>Building the next civilisation by bringing the world onchain. One SuperApp at a time.</p>
-    </div>
-    <div class="footer-col">
-      <h4>Product</h4>
-      <ul>
-        <li><a href="#">Wallet</a></li>
-        <li><a href="#">Swap</a></li>
-        <li><a href="#">Earn</a></li>
-        <li><a href="#">Mini Apps</a></li>
-        <li><a href="#">STAR Points</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Developers</h4>
-      <ul>
-        <li><a href="#">Documentation</a></li>
-        <li><a href="#">SDK</a></li>
-        <li><a href="#">API Reference</a></li>
-        <li><a href="#">Submit Mini App</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Company</h4>
-      <ul>
-        <li><a href="#">About</a></li>
-        <li><a href="#">Blog</a></li>
-        <li><a href="#">Careers</a></li>
-        <li><a href="#">Privacy</a></li>
-        <li><a href="#">Terms</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 NovaSphere Labs. All rights reserved.</span>
-    <div class="social-row">
-      <a href="#" class="social-btn">𝕏</a>
-      <a href="#" class="social-btn">in</a>
-      <a href="#" class="social-btn">dc</a>
-      <a href="#" class="social-btn">gh</a>
-    </div>
-  </div>
-</footer>
 
 <script>
-// Custom cursor
+
 const cursor = document.getElementById('cursor');
 const ring = document.getElementById('cursorRing');
-let mx = 0, my = 0, rx = 0, ry = 0;
+
+let mx = 0;
+let my = 0;
+let rx = 0;
+let ry = 0;
 
 document.addEventListener('mousemove', e => {
-  mx = e.clientX; my = e.clientY;
+  mx = e.clientX;
+  my = e.clientY;
+
   cursor.style.left = mx + 'px';
   cursor.style.top = my + 'px';
 });
 
-function animRing() {
+function animateRing(){
   rx += (mx - rx) * 0.12;
   ry += (my - ry) * 0.12;
+
   ring.style.left = rx + 'px';
   ring.style.top = ry + 'px';
-  requestAnimationFrame(animRing);
-}
-animRing();
 
-document.querySelectorAll('a, button, .feat-card, .eco-card').forEach(el => {
+  requestAnimationFrame(animateRing);
+}
+
+animateRing();
+
+document.querySelectorAll('a').forEach(el => {
+
   el.addEventListener('mouseenter', () => {
     cursor.style.width = '20px';
     cursor.style.height = '20px';
     cursor.style.background = '#fff';
   });
+
   el.addEventListener('mouseleave', () => {
     cursor.style.width = '12px';
     cursor.style.height = '12px';
     cursor.style.background = 'var(--accent)';
   });
+
 });
 
-// Scroll reveal
-const reveals = document.querySelectorAll('.reveal');
-const obs = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add('visible');
-      obs.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.1 });
-reveals.forEach(r => obs.observe(r));
-
-// Feature card active on hover
-document.querySelectorAll('.feat-card').forEach(card => {
-  card.addEventListener('mouseenter', () => {
-    document.querySelectorAll('.feat-card').forEach(c => c.classList.remove('active'));
-    card.classList.add('active');
-  });
-});
-
-// Animated counter on stat values
-function animateCount(el, target, suffix = '') {
-  const isFloat = target % 1 !== 0;
-  let current = 0;
-  const step = target / 80;
-  const timer = setInterval(() => {
-    current += step;
-    if (current >= target) {
-      el.textContent = (isFloat ? target.toFixed(1) : Math.floor(target)) + suffix;
-      clearInterval(timer);
-    } else {
-      el.textContent = (isFloat ? current.toFixed(1) : Math.floor(current)) + suffix;
-    }
-  }, 15);
-}
-
-const statObs = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      const items = e.target.querySelectorAll('.stat-item');
-      const vals = [[2.4, 'M+'], [890, 'M'], [140, '+'], [0, ' Gas']];
-      items.forEach((item, i) => {
-        const v = item.querySelector('.stat-value');
-        const [num, suf] = vals[i];
-        setTimeout(() => animateCount(v, num, suf), i * 120);
-      });
-      statObs.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.5 });
-document.querySelector('.stats-bar') && statObs.observe(document.querySelector('.stats-bar'));
 </script>
+
 </body>
 </html>
